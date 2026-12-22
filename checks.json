@@ -1,0 +1,95 @@
+{
+  "boundary": {
+    "counts": {
+      "in_list_1": 157648,
+      "in_list_2": 6491,
+      "in_list_3": 41172,
+      "in_list_4": 33760,
+      "regular": 46481,
+      "regular_potential_prohibition": 8539,
+      "strip": 24196,
+      "survive": 72093,
+      "tested": 274823,
+      "upper_potential_prohibition": 2,
+      "upper_prime": 1416
+    },
+    "examples_N_t_y": {
+      "list_1": [
+        5771351296,
+        2,
+        5771351296
+      ],
+      "list_2": [
+        8883059573,
+        2,
+        5771351296
+      ],
+      "list_3": [
+        14792,
+        2,
+        14792
+      ],
+      "list_4": [
+        333254857127296410677350353875242804314112,
+        2,
+        333254857127296410677350353875242804314112
+      ]
+    }
+  },
+  "finite": {
+    "independent_even_subsets": 608392,
+    "instances": 238,
+    "max_full_gap": 0,
+    "max_interior_deficit": 0,
+    "max_truncated_deficit": 0
+  },
+  "markers": {
+    "counts": {
+      "centers": 10029,
+      "compatible_pairs": 767,
+      "double_short": 186,
+      "exchange": 162,
+      "fixed_payments": 581,
+      "long": 6757,
+      "second_congruence": 153714,
+      "short": 147177,
+      "special": 5
+    },
+    "examples": {
+      "double_short": [
+        786432,
+        786422,
+        7,
+        13
+      ],
+      "fixed_payments": [
+        196608,
+        327680,
+        262148,
+        65537
+      ],
+      "special": [
+        32,
+        65537,
+        4294967295,
+        65535
+      ]
+    }
+  },
+  "reserved": [
+    {
+      "N": 13743896344,
+      "affected": 12884901882,
+      "owner": 13743895344,
+      "reserved": 12884901885,
+      "sign": 1
+    },
+    {
+      "N": 6400001208,
+      "affected": 6000000198,
+      "owner": 6400000208,
+      "reserved": 6000000195,
+      "sign": -1
+    }
+  ]
+}

@@ -1,0 +1,1228 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{link}{HTML}{095F6A}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+  pdftitle={An interior bound and a sparse exceptional set for Erdos problem 635},
+  pdfauthor={Lidia L\'opez Sanz}]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=3pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathrm{1}}
+\newcommand{\mass}{\operatorname{mass}}
+\setlength{\emergencystretch}{2em}
+\title{\textcolor{ink}{An interior bound and a sparse exceptional set for Erd\H{o}s problem 635}}
+\author{Lidia L\'opez Sanz\thanks{AI-assisted research draft. OpenAI Codex (GPT-6)
+developed the argument and prepared the text and code. The scope
+of the checks is stated at the end.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G_t(N)$ join consecutive positive multiples of any integer
+$d\ge t$ in $[1,N]$. We compare its independence number with the
+maximum when all odds are required. For each fixed integer $t\ge2$,
+we give a set of $O_t(\sqrt N)$ even vertices specified by four
+arithmetic tests. After its deletion the two maxima differ by
+$O_t(1)$ and the excess over the odds has an eventual exact
+additive shift under a fixed number of doublings of $N$. The
+leading coefficient is the computable rational number for the
+all-odds construction, in units of $\log_2 N$.
+
+We also prove a matching statement without any deletions when
+odd neighbors beyond $N$ are allowed. Every independent set of
+sufficiently large even integers with odd part at least $t$
+has distinct odd neighbors, one per element. The proof uses
+prime-power weights and a joint capacity estimate at two odd
+vertices. We localize a hypothetical deficit twice, first by the
+length of the intervals covered by its senders and then by the
+arithmetic of near equality. The leading coefficient of the
+original finite problem without deletions remains open.
+\end{abstract}
+
+\section*{Problem and results}
+
+In \href{https://www.erdosproblems.com/635}{Erd\H{o}s problem 635}
+one asks for the maximum $M_t(N)$ of $|A|$ over $A\subseteq[1,N]$
+with the following property. For $a,b\in A$ with $b-a\ge t$ we must
+have $b-a\nmid b$. Equivalently, $A$ is independent in the graph
+$G_t(N)$ in the abstract. We use integer intervals. A real $t>1$
+may be rounded up. At $t=1$ the answer is $\lceil N/2\rceil$ by
+consecutive integers and the construction using all odds.
+
+Write $w(y)$ for the odd part of $y$ and $D(y)=y/w(y)$. Put
+\[
+  F=\{y\le N:2\mid y,\ w(y)<t\},\qquad H_t(N)=\alpha(G_t(N)[F]).
+\]
+There are no edges between odds, and an even vertex has an odd
+neighbor precisely when $w(y)\ge t$, as witnessed by $y-w(y)$.
+Requiring all odds therefore gives $\lceil N/2\rceil+H_t(N)$.
+Lopez proposed equality for the full maximum \cite{Lopez}.
+A counterexample with large parameters is known \cite{Counter}.
+For fixed $t>1$, Volokitin \cite{Vol} proved that the excess of
+$M_t(N)$ over $\lceil N/2\rceil$ has order $\log N$, sharpening
+earlier results on the density. He asked whether the normalized
+excess has a limit. Soriano \cite{Sor}, Proposition~8, proved that
+\[
+ H_t(N)=h_t\log_2 N+O_t(1)
+\]
+for a computable rational $h_t$ by an eventual periodic shift.
+For example $h_2=1/2$ by the path on powers of two.
+
+In what follows $t\ge2$ is fixed, $N\ge3$ and
+$E(N)=1+\log\log N$. Unsubscripted logarithms are natural.
+For even $S$ write
+\[
+ \Gamma_\infty(S)=
+  \{y\pm d:y\in S,\ d\mid y,\ d\ge t,\ d\text{ odd}\},
+ \qquad
+ \Gamma_N(S)=\Gamma_\infty(S)\cap[1,N].
+\]
+
+\begin{theorem}[Interior estimate]\label{thm:interior}
+If $S$ is an independent set of even vertices of $G_t(N)$ outside
+$F$, then
+\[
+ |S|-|\Gamma_\infty(S)|\le O_t(E(N)).
+\]
+In particular $\Gamma_N$ can be used if $y+w(y)\le N$ throughout $S$.
+\end{theorem}
+
+\begin{theorem}[Sparse exceptional set]\label{thm:del}
+There is a set $X_t(N)$ of $O_t(\sqrt N)$ even vertices outside $F$,
+specified by arithmetic tests in Section~\ref{sec:boundary},
+such that every $S$ as in Theorem~\ref{thm:interior} satisfies
+\[
+ |S|-|\Gamma_N(S)|\le |S\cap X_t(N)|+O_t(E(N)).
+\]
+Consequently
+\[
+ \alpha(G_t(N)-X_t(N))
+ =\lceil N/2\rceil+H_t(N)+O_t(E(N))
+ =\lceil N/2\rceil+h_t\log_2 N+O_t(E(N)).
+\]
+\end{theorem}
+
+Indeed the second assertion follows from the first since any
+independent set uses at most $H_t(N)$ vertices of $F$ and must
+avoid the odd neighbors of its remaining even vertices. For the lower
+bound use all odds and an optimal choice in $F$. The first assertion
+localizes any larger gain in the original problem to intersections
+with a single set fixed independently of the choice of $S$. We do
+not obtain an $o_t(\log N)$ upper bound for those intersections.
+
+\paragraph{Sharper conclusions.}
+Theorems~\ref{thm:interior} and~\ref{thm:del} are intermediate
+estimates. In Section~\ref{sec:local} we bound the height of every
+connected positive deficit. As a result \emph{all} the above
+$O_t(E(N))$ errors can be replaced by $O_t(1)$.
+Corollaries~\ref{cor:tail} and~\ref{cor:shift} give the matching
+and exact shift statements of the abstract.
+
+\paragraph{Method.}
+The vocabulary of senders, odd slots, markers and reservations,
+the initial prime-power rates, and the dyadic parametrization of
+marker collisions follow Volokitin \cite{Vol}. We change the
+accounting at the markers. We first compute the deficit at a sender after entire
+families of rates are removed. A sender using both markers of
+one center may distribute its deficit between them. We bound
+the resulting requests together, and count only configurations
+near equality. The boundary argument uses a restricted form of
+the reservations of \cite{Vol}.
+
+\section{Weights and markers}
+
+We first prove Theorem~\ref{thm:interior}. Write $y=Dw$ for
+$y\in S$ with $D=D(y)$ and $w=w(y)$. We similarly write $x=Cu$.
+A dyadic integer means a power of two. Put
+\(T=\operatorname{lcm}(1,\ldots,t-1)\), \(B=16\log2+4\log T\), \(K=4096\),
+\(L(z)=\log z+B,\ L_y=\log(2y)+B\). We may discard an initial segment of the
+senders up to a sufficiently large constant depending just on $t$, at a cost
+of \(O_t(1)\). We assign nonnegative weights from each sender $y$ to its odd
+neighbors $z$, trying to send one unit per sender and to keep the total received
+at each slot \(\le 1\). We may pay for total deficits and total excesses by
+adding them to the bound on \(|S|-|\Gamma_\infty(S)|\).
+
+Set \(\Lambda(p^i)=\log p\) for primes $p$ and integers \(i\ge1\), and \(\Lambda(d)=0\)
+otherwise. At each step \(d=p^i\ge t\) dividing $w$, use initially \(\Lambda(d)/L(z)=(\log
+p)/L(z)\) on each edge to \(z=y\pm d\). At most one user can take a given
+step at $z$, since \(z-d,z+d\), if both users, would be adjacent by \(2d\mid
+z+d\). Thus the initial load is at most \(\log z/L(z)\). For every integer
+\(n\ge1\) put \(f(n)=\log n-\log\gcd(n,T)\). Prime by prime,
+\(f(n)=\sum_{d\mid n,\ d\ge t}\Lambda(d)\), since the excluded levels are
+exactly those in \(\gcd(n,T)\). Hence the initial supply from $y$
+is at least \(2f(w)/L_y\). Add the supplement \(s_y=(1/2-f(w)/L_y)_+\)
+at each marker \(y\pm w\). A positive supplement implies \(w\le 2T^2 e^B D\).
+
+Call \(x=Cu\in S\) deep if \(u<C/K\) (always $C$ dyadic, $u$ odd), shallow
+otherwise. A shallow supplement at $z$ satisfies
+\[
+  s_x L(z)\le (B+\log(2K)+2\log T)/2<B.
+\]
+For a fixed $z$ there are only $O_t(1)$ positive shallow supplements.
+Indeed a shallow sender with a positive supplement there has
+$D/K\le w\le 2T^2e^BD$ and $z=(D\pm1)w$, so $D\asymp_t\sqrt z$.
+There are boundedly many dyadic choices and each sign determines $w$.
+
+Consider a collision $(2^a\pm1)u=(2^b\pm1)w$ between distinct
+positive supplements, with $a\ge b$. The two coefficients are distinct.
+Indeed equality would require either the same center or
+$2+1=4-1$ with adjacent centers $2u,4u$.
+Their gcd $g$ divides a nonzero signed combination of $2^{a-b}$
+and 1, so $g\le2^{a-b}+1$. Thus
+\[
+  w=(2^a\pm1)m/g\ge 2^b m/4
+\]
+for an integer $m\ge1$. In particular $m=O_t(1)$, the smaller
+dyadic part belongs to a shallow sender, and deep markers are
+mutually distinct.
+
+At a slot without a deep marker, keep just one positive supplement
+if any, choosing the largest dyadic part and breaking ties arbitrarily.
+At a deep marker keep the deep supplement. Keep \emph{all} shallow
+supplements there as well unless the deep coefficient $2^a\pm1$ is
+prime, in which case discard the shallow ones. Every discarded
+supplement comes from the smaller dyadic part of a collision
+(allowing ties) with $a-b=O_t(1)$. Indeed for two shallow senders
+both dyadic parts are comparable with $\sqrt z$ up to constants
+depending on $t$. For a prime deep coefficient, $g=1$ because
+the other coefficient is at most $2^a+1$, is distinct, and is
+less than twice that prime for large $a$. Then
+$2^a-1\le w\le2T^2 e^B 2^b$.
+For each $b$ there are only $O_t(1)$ choices of $a,m$ and signs,
+and each loss costs $O_t(1/b)$. Their sum is
+$O_t(1+\log\log N)$. Slots without a deep marker respect capacity
+by the shallow supplement bound.
+
+At a deep marker \(z=Mu,\ M=C+\epsilon,\ \epsilon=\pm1\), block the initial
+rates on all steps dividing $M$. This leaves ordinary load at most \(\log
+u/L(z)\). Make the following adjustment if \(u=p^j\mid M\). Write \(M=p^a
+h,\ p\nmid h\). Restore step $u$ (only $x$ can use it). Unless \(a=j=1,\ h\le
+p+1\), block instead the additional step \(d_*=p^{a+1}\) dividing $z$. This
+exchange preserves the same upper bound. In the exceptional case \(a=j=1,\ h\le
+p+1\), call the marker special and count the restored \((\log p)/L(z)\) separately
+as a single request. Before requests the remaining ordinary load and
+the deep supplement alone are bounded above by
+\[
+   \frac{\log u}{L(z)} +s_x \le \frac12+\frac{2+\log T}{\log x}.
+\]
+Indeed \(L_x-L(z)\le\log 4\) and \(\log u\le\log x\). The deep supplement
+satisfies \(s_x\ge B/(2L_x)\) since \(u<C\).
+The retained shallow supplements together add at most
+$O_t(1/\log x)$, and add nothing if $M$ is prime.
+We permit a transfer of some of this supplement between its two slots, always
+preserving the sum and nonnegativity.
+
+For each $y$ with blocked incidences \(d_i\), budget a refund of exactly
+\[
+ R_y/L_y,\qquad
+ R_y=\min\left(\sum_i\Lambda(d_i),\ \left[L_y-2f(w)+\sum_i\Lambda(d_i)\right]_+\right).
+\]
+In fact \(A_y=\sum_i\Lambda(d_i)\le2f(w)\). Before subtracting lost supplements,
+the remaining supply is at least \((2f(w)-A_y)/L_y+2s_y\), so this budget
+suffices and \(0\le R_y\le L_y\). We charge lost supplements separately. Only
+positive refunds require placement, on one or more slots blocking $y$. All
+blocked contacts have the form \(y=Mu+\sigma d\), \(\sigma=\pm1,\ d\mid M\)
+(ordinary block) or \(d=d_*\). The sender is different from the center. A
+step at its own marker of a deep center has already been handled.
+
+\section{Incidences and routing}
+
+Call a step short if \(d\le10\sqrt y\), long otherwise. For any contact \(y/2\le
+z\le3y/2\), so \(x\asymp y,\ C\ge\sqrt{Kx},\ u\le\sqrt{x/K}\). All short contacts
+of $y$ are with at most one deep center. Indeed any two such centers would
+be within \(22\sqrt y\) of each other, whereas their difference is divisible
+by the smaller dyadic part, at least \(\sqrt{Ky/3}\). This gives at most two
+short contacts. For a pair of ordinary short contacts with one center, the
+steps $d$ and $e$ divide \(C-1,C+1\) respectively, so they are coprime, \(2u=|d\pm
+e|\), \(2|y-x|=|d\mp e|\). A short additional step \(d_*\) cannot have a second
+short contact. Its prime divides $u$ and $M$, forcing the other step to be
+a multiple of that prime too, which is impossible on the other marker.
+
+\paragraph{Long ordinary steps.} All long steps of a given $y$ are powers
+of the same prime since their product otherwise exceeds $y$. For two contacts
+associated with \(M=C+\epsilon,\ M'=C'+\epsilon'\), if \(M\ne M'\) their gcd
+is at most
+\(1+\max(C,C')/\min(C,C')<10\sqrt y\).
+If \(d=p^i\mid M\) is long and \(p\mid M'\), then \(d\mid M'\). To see this
+put \(C=2^c,\ C'=2^{c'},\ g=\gcd(c,c')\). There is \(\delta=\pm1\) with \(p\mid
+2^g-\delta\). By the elementary odd prime lifting formula,
+\[
+ p^{\nu_p(M)}=p^{\nu_p(2^g-\delta)+\nu_p(c/g)}\le (2^g+1)c/g .
+\]
+The corresponding formula holds for \(M'\). Since \(d>10\sqrt y\gg\sqrt C\),
+one has \(c/g\le2\) for large $c$ (else the upper bound is at most \(c(2^{c/3}+1)\)),
+hence \(\nu_p(M')\ge i\). Thus \(M'=M\). Two ordinary steps of this prime
+at $y$ then give \(M\mid d\pm e\), nonzero for different contacts, so \(d=e=M\)
+with opposite signs. For large $c$ a prime power \(2^c\pm1\) is prime. For
+the minus sign factor \(p^a+1=2^c\) if $a$ is odd, and use reduction modulo
+4 if $a$ is even. For the plus sign factor \(p^a-1=2^c\) if $a$ has an odd
+factor \(>1\), and for even $a$ use the two powers of two \(p^{a/2}\pm1\)
+differing by two. When \(d=e=M\), split the refund equally between these two
+slots, using at most \(1/2\) at each, and settle all of this sender's claims
+in this way. Call each use a fixed payment. No other request can use these
+slots since $M$ is prime and \(u<M\). There is no blocked additional step
+on such a slot. The two slots have different centers, each with a second marker.
+To absorb the base load error at a slot with a fixed payment, transfer \((2+\log
+T)/\log x\) of its center's supplement to that second marker. This is feasible
+by the lower bound on \(s_x\) above. A center cannot have two markers with
+fixed payments since one of \(C-1,C+1\) is a multiple of three and both exceed
+three. Omit that slot and its fixed payment from subsequent calculations.
+No double request of the kind below can use it, and the other slot still has
+a base load of at most \(1/2+O_t(1/\log x)\).
+
+\paragraph{Additional steps.} The following elementary observation applies
+to every contact. We have \(D<C\). For \(d\mid M\), otherwise \(C\mid\epsilon
+u+\sigma d\), which is impossible since a proper divisor is at most \(M/3\),
+\(d=M\) does not give a multiple for \(3\le u<C/K\), and zero would give \(y=x\).
+For \(d=d_*\), otherwise \(C\mid 1\pm p^{a+1-j}\), forcing \(p^{a+1-j}=C\pm1\)
+and thus \(j=1,h=1,M\) prime, contradicting \(u<C/K\). Hence for an additional
+step \(D\le 1+p^{a+1-j}\).
+
+If a long additional step \(d_*=p^{a+1}\) has another contact of the same
+prime at \(M'\), then \(p^a\mid M'\). For \(p>c\) this follows from lifting,
+and for \(p\le c\) apply the preceding argument with \(p^a>10\sqrt y/c\).
+Again \(M=M'\). Indeed when \(C>C'\) the ratio \(C/C'\le6\sqrt{y/K}/u\) is
+much less than \(p^a>10\sqrt y/u\). When \(C'>C\), we have \(C'/C\le(3+o(1))u/u'\),
+writing \(z'=M'u'\). This is \(<(1-o(1))p^a\) with a fixed proportional gap
+if \(u'\ge5\) or \(j<a\). For \(u'=3,\ j=a\), a short second contact gives
+\(z'/z\le2+o(1)\), a long ordinary contact has already forced \(M=M'\), and
+a long additional contact would require \(p=3\) and \(d_*=3u\), impossible.
+Since \(p^a\ge\sqrt{d_*}\to\infty\), these bounds contradict the gcd ratio
+bound unless $M$ is the same. Equal $C$ with different signs is impossible
+since \(p\mid M,M'\).
+
+A second additional step at that same $M$ would force \(h=1\) by \(M\mid 2p^{a+1}\),
+impossible. A second ordinary step must be \(p^a\) with \(h\mid p\pm1\). There
+is at most one such second contact since \(h>1\) is odd. Conversely if a long
+ordinary step encounters a same-prime additional step, it has the same $M$
+by the ordinary-step argument and the additional step is longer still. If
+there are two long steps of different types this case therefore includes both.
+
+For a sender with a long additional step or with a short additional step and
+no long step, place its whole refund at that additional step. This adds only
+\(O_t(1/\log x)\) at that marker. In fact, when all other blocked steps are
+coprime to $p$, they are mutually coprime short steps. Their logarithms total
+at most \(\log(w/d_*)\). Then
+\[
+ R_y\le [\log D+\log p-\log d_*+O_t(1)]_+=O_t(1).
+\]
+With a second ordinary \(p^a\) the upper bound gains \(\log p\), but \(D\le1+p^{a+1-j}\)
+still suffices for \(j\ge2\). For \(j=1\) use \(D\le h+1\le p+2\) from \(y=p^{a+1}(h\pm1)\),
+and \(a\ge2\) by the special-marker rule. This proves the claimed bound. At
+each marker there is at most one such additional step and at most one sender
+using it. Include this payment in the base load for the remainder of the proof.
+Thus the base load remains at most \(1/2+O_t(1/\log x)\) on each marker still
+in play.
+
+\paragraph{Remaining refunds.} If a long step remains pay the entire refund
+there. Otherwise refund a single contact there. For two short contacts at
+one deep center allow any split of the refund between its two markers. We
+call such a refund a double request. All others, including the special-marker
+charge, are single requests.
+
+\section{Local inequalities}
+
+Normalize at a deep center by \(L=\log x\), putting
+\[
+ \beta=\log u/L,\quad s=\log d/L,\quad \ell=\Lambda(d)/L,\quad
+ \tau=\log D/L,\quad r=R_y/L.
+\]
+The separately charged special-marker payment is an exception.
+It uses only \(r=s=\ell=\beta=\log p/L\), with no \(\tau\).
+It still contributes to all applicable slot sum bounds.
+We give the inequalities in the limit, omitting additive errors of size \(O_t(1/L)\).
+Section 5 justifies both the limiting argument and its quantitative use. In
+particular \(r\) differs from the actual refund by \(O_t(1/L)\). We use only
+positive requests, so each inequality for $r$ inherited from the positive
+part can be written without a positive part. For a double use \(s',\ell'\)
+for the other step. For each nonspecial request we have
+\[
+ 0\le\beta\le1/2,\qquad 0\le\ell\le s,\qquad \tau+s\le1,\qquad \tau\le\max(\beta,s).
+\]
+The last follows from \(D\mid\epsilon u+\sigma d\ne0\). For all nonspecial requests at the slot,
+\[
+ 0\le r\le \tau+\ell-s\le1-2s+\ell. \tag{1}
+\]
+Indeed the other blocked steps on that sender are coprime to $d$ and each
+other and have summed logarithms at most \(\log(w/d)\). For a single request
+additionally \(r\le\ell\) (by (1) for a long step and by the
+refund formula for a short one), and if short (\(s\le1/2\) in the limit)
+\[
+ r\le 2\tau+\ell-1. \tag{2}
+\]
+A long single has \(s\ge1/2\). The special single charged at \(d=u=p\) has
+\(r=s=\ell=\beta\) and \(\beta\ge1/3\), and we do not apply (1) or (2) to
+that particular request. A double has
+\[
+ q=\max(s,s')\le1/2,\quad \beta\le q,\quad \tau\le q,\quad
+ \tau+s+s'\le1,\qquad
+ r\le2\tau+\ell+\ell'-1. \tag{3}
+\]
+Either \(q=\beta\) or \(q=s=s'\) by \(2u=|d\pm e|\). In particular \(q\ge1/4\).
+For a balanced double (\(s=s'=q\)) we have \(\tau\le\min(q,1-2q)\) and \(r\le\min(4q-1,1-2q)\le1/3\).
+
+At either slot the sum of all \(\ell\)'s is at most \(1-\beta\), since distinct
+users take distinct prime powers dividing $M$. For steps of distinct prime
+bases the same bound holds on the sum of their $s$'s. Any two different nonspecial
+requests at the same slot satisfy
+\[
+ \min(\tau_i,\tau_j)\le\max(s_i,s_j)-\log\gcd(d_i,d_j)/L. \tag{4}
+\]
+Indeed the smaller $D$ divides the nonzero difference of signed steps, even
+after removal of their odd gcd. If they have different prime bases, writing
+\(h=M/(d_i d_j)\) gives \(hu^2\equiv\pm1\pmod{\min(D_i,D_j)}\), since both
+steps equal \(\pm u\) modulo that minimum up to sign. As \(u>1\), this gives
+\[
+ \min(\tau_i,\tau_j)\le1+\beta-s_i-s_j. \tag{5}
+\]
+
+A second dyadic congruence gives the following restriction for nonspecial requests.
+\[
+  \min(2\tau,1-\beta)\le\max(s,1-s+\beta). \tag{6}
+\]
+Put \(m=(\epsilon u+\sigma d)/D\), \(k=w/d\) odd. Then \(k d=(C/D)u+m\) and
+\(d\equiv-\epsilon\sigma u\bmod D\), so \(\min(D,C/D)\mid m+\epsilon\sigma
+k u\). If the latter vanishes, \(d=-\epsilon u(Dk+\sigma)\) forces \(\epsilon=-1\)
+and \(C=(Dk)^2\) by \(Mu=d(Dk-\sigma)\). Then \(k=1\), \(u\mid D-\sigma\),
+contradicting that \(u(D+\sigma)\) is a prime power since \(D-1,D+1\) are
+coprime and \(D=\sqrt C\) is large. Thus the modulus is at most \((u+d)/D+ku\).
+Taking logs and adding \(\tau\) yields (6).
+
+\section{Capacity calculation in the limiting inequalities}
+
+We prove both that single requests on each slot sum to \(\le 1/2\) and that
+all requests over the pair, counting each double once, sum to \(\le 1\). We
+may omit zero charges. These two bounds guarantee the existence of a fractional
+split of the doubles that meets both capacities.
+
+\subsection{Singles at one slot}
+
+At a special marker any other single has \(s\le1-2\beta\le\beta\) since its
+step divides $h$. It is short and \(r\le2\beta+s-1\le0\). The special request
+alone is at most 1/2, with equality only at \(\beta=1/2\).
+
+Two positive ordinary singles cannot have the same prime. Write \(s_1>s_2\)
+for two powers (positive $r$ forces \(\ell>0\)). By (1), \(s_1<(1+\ell)/2\),
+and \(\tau_1>s_1-\ell\), so (4) gives \(\tau_2\le s_1-s_2<(1-\ell)/2\). But
+the smaller is short since \(s_2\le s_1-\ell<1/2\), contradicting (2).
+
+An individual single costs \(\le 1/2\) by (1),(2) and \(r\le\ell\), with equality
+only if \(s=\tau=\ell=1/2\). For \(\beta\ge1/3\) at most one step has \(s>1/3\)
+and at most one has \(s\le1/3\), the latter by (2),(4). In the case of two,
+labeling the smaller step by 2, the sum is at most \(s_1+2\beta+s_2-1\le\beta\).
+Equality at 1/2 requires \(\beta=1/2,\ \tau_2=1/2,\ s_1+s_2=1/2,\ r_1=s_1\).
+Then \(\tau_1=1/2\) by (1) for a long step and (2) for a short one, and (4)
+forces \(s_1=1/2\), excluding \(r_2>0\).
+
+For \(\beta<1/3\) each positive short single has \(s>1/3\) and \(r\le3s-1\).
+There are at most two singles. For two short ones, \(A=s_1+s_2\le1-\beta\),
+the sum is at most \(\min(3A-2,1+2\beta-A)\) by (5) and \(\max\tau_i\le1/2\).
+This is \(\le 1/2\), as the second expression is at most \(3-3A\). Equality
+requires \(A=5/6\) and one \(\tau_i=1/2\), hence \(s_i=\ell_i=1/2\) from equality
+in the first estimate. For a long $s$ and a short $b$ we have \(\min\tau\le2-2s-2b\).
+If the long has the smaller \(\tau\), their sum is \(\le 2-2s-2b+3b-1=1-2s+b\le1/2\),
+with equality forcing \(b=1/2\) and the short contribution 1/2. If the short
+has the smaller \(\tau\), the sum is \(\le 1-s+2(2-2s-2b)+b-1=4-5s-3b<1/2\).
+Two long ones would have \(s_1=s_2=1/2,\beta=0\) and (5) forces one charge
+to vanish.
+
+\subsection{Adding doubles}
+
+Suppose there is at least one double. By the sum of \(\ell\)'s over the two
+slots, \(r\le\ell\) for singles and (3), total cost is at most
+\[
+   2-2\beta-\sum_{\rm doubles}(1-2\tau). \tag{7}
+\]
+If any double has \(q=\beta\), this suffices. Otherwise all doubles are balanced
+with \(q>\beta\), and \(\tau\le1/3\). Thus (7) suffices for \(\beta\ge1/3\)
+or for at least two doubles and \(\beta\ge1/6\). In the remaining cases \(\beta<1/3\),
+and we show that \emph{half} of each double plus singles fits on each side.
+
+Here \(1/4<q<1/2\) for every positive double, and \(r\le\ell\) by (1), so
+both log-prime sizes are positive. If a positive request at a larger power
+$b$ of the same prime competes with the balanced double at $q$, (1) gives
+\(\tau_b>b-\ell\), hence \(\tau_q\le b-q\) by (4). The two charges sum to
+at most
+\[
+  (1-2b+\ell)+(2(b-q)+\ell+q-1)=2\ell-q.
+\]
+Thus \(q<2\ell\), so \(q=\ell\) and \(b\ge2q>1/2\). In particular double steps
+on one side have different prime bases. Denote their number by \(k\le 3\).
+We use two consequences of (6).
+\begin{itemize}
+\item A positive short single of size \(b>1/3\) costs \(\le \beta\) if \(b>2\beta\),
+since \(2\tau\le1-b+\beta\) then. In particular this holds throughout when
+\(\beta\le1/6\).
+\item A long single with \(1/2\le b<1-\beta\) costs at most \(\max(1/3,1/4+\beta/2)\)
+when \(b>2\beta\). Indeed \(\tau\le\min(1-b,\max(b,1-b+\beta)/2)\), and \(r\le\tau\).
+In our use a long single on a different prime from a double has \(b\le1-\beta-q\),
+hence \(\beta<1/4\).
+
+\end{itemize}
+If a single has the same prime as a double step of size $q$, it cannot be
+a smaller power because \(r_{\rm double}\le1-3q+\ell\) by (3), so \(q-\ell<1/3\).
+Thus \(b\ge2q>1/2\), and by (1) it costs \(\le 1-3q\). Together with half
+that double this costs at most \(1/2-q\). If \(k=1\), any further single must
+be short, on a different prime, and there is room for at most one. Its presence
+implies \(\beta<1/6\) by \(2q+b_{\rm short}\le1-\beta\), so it costs at most
+\(\beta\). If \(k\ge2\) the same size count allows only \(k=2\) and no further
+single, including none on the second double's prime. The second half-double
+costs at most 1/6.
+
+Now suppose every single has a different prime from all double steps. For
+\(k=3\) there is no room for any single. For \(k=2,\ \beta<1/6\), at most
+one short single fits and costs at most \(\beta\), so the total with the two
+half-doubles fits. For \(k=1\) two singles would have to be short and imply
+\(\beta<1/12\), again sufficient. For one long single, when \(\beta\le1/6\)
+its cost \(\le 1/3\) suffices. Otherwise use \(q\le1/2-\beta\), giving
+\[
+  1/4+\beta/2+(4q-1)/2\le3/4-3\beta/2\le1/2.
+\]
+For one short single at $b$, if \(b>2\beta\) use \(\beta+1/6\le1/2\). Otherwise
+\(b\le\min(2\beta,1-\beta-q)\), so its cost plus half the double is bounded
+by
+\[
+   3\min(2\beta,1-\beta-q)-1+(4q-1)/2\le1/2,
+\]
+because \(\min(6\beta+2q,3-3\beta-q)\le2\). This completes the capacity calculation.
+
+\section{Errors and near equality}
+
+The basic inequalities of Section 3 have additive errors \(O_t(1/L)\). For
+example \(\log M/L=1-\beta+O(1/L)\), \(\log y=L+O(1)\). A fixed slot has a
+bounded number of positive single requests and the pair has a bounded number
+of positive doubles, uniformly in $L$. Indeed two nonspecial short singles
+of sizes \(<0.24\) are impossible by (2),(4). A positive double must have
+a size \(\ge0.24\) on at least one side by (3). For those steps of size \(\ge0.24\)
+there are at most five distinct prime bases on either side by summing their
+largest sizes. Two such steps on one base have a gap \(\ge0.09\) for large
+$L$. This is immediate if \(\ell\ge0.1\), and otherwise follows from (1),(4)
+as their \(\tau\)'s exceed 0.13. The single special charge can be counted
+separately.
+
+For clarity the limit calculation has the following quantitative interpretation.
+Use bounded variables in \([0,2]\) and the inequalities of Section 3,
+with a choice of branches in every minimum,
+maximum, ordering, equality alternative and type (short or long, single or
+double, special or ordinary, prime bases coinciding or differing). For steps
+on the same base record also equality of \(\ell\)'s, \(s_{\rm larger}\ge s_{\rm
+smaller}+\ell\), and for each step either \(s=\ell\) or \(s\ge2\ell\). For
+(3) allow either \(q=\beta\) or both steps equal to $q$, with errors, by \(2u=|d\pm
+e|\). Record the same-slot sum bounds of Section 3 for all relevant subsets.
+At most one marker of the pair is special, since its prime equals
+\(u\) and divides just one of \(C\pm1\). On that marker the prime occurs
+to exponent one and has no other request on its base.
+Impose these conditions on the discrete types. By bounded size this
+is a finite collection of systems with fixed matrices.
+Use closed inequalities and retain the bounds for positive requests even if
+their limiting charge is zero. Use Section 4 only on exact feasible points, after zero charges are deleted.
+In particular no restriction requiring a prime power to be the first power
+when \(s<2\ell\) is lost under passage to these systems.
+
+We recall the elementary quantitative fact being used. For a finite list of
+systems \(Av\le b\) in bounded boxes, a point satisfying any one system with
+errors at most \(\eta\) in each inequality is within \(O(\eta)\) of the corresponding
+feasible polytope for sufficiently small \(\eta\). Indeed the vertices for
+\(Av\le b+\eta\mathrm{1}\) are obtained by solving one of finitely many nonsingular
+square systems. For small \(\eta\) every feasible vertex so obtained tends
+within \(O(\eta)\) to its feasible limit from the same square system. Take
+convex combinations. Empty limiting polytopes disappear for sufficiently small
+\(\eta\).
+
+Consequently all single loads are at most \(1/2+O_t(1/L)\) per marker and
+total load over the two is at most \(1+O_t(1/L)\), where these loads count
+just requests. Each side has capacity \(1/2-O_t(1/L)\) available for requests.
+Both doubles and singles can therefore be placed at cost \(O_t(1/L)\) per
+center if needed. More explicitly, excess cannot be needed unless a single
+load reaches \(1/2-O_t(1/L)\) or, in the presence of doubles, the total reaches
+\(1-O_t(1/L)\). When neither obstruction occurs place singles first and divide
+the common pool of double requests according to remaining space. Enlarging
+each capacity by \(O_t(1/L)\) always works.
+
+In the first case include that lower bound in the linear system. The equality
+cases for singles imply that at the actual center either \(\beta=1/2+O_t(1/L)\)
+at a special marker with \(u=p\mid M\), or there is a step with \(s,\tau,\ell\)
+all within \(O_t(1/L)\) of \(1/2\). In the special case \(u\) is a prime comparable
+with $C$, so there are \(O_t(1)\) choices per $c$. Otherwise \(d,D\asymp_t\sqrt{x}\).
+For fixed $c$ the number of possible such $d$ is bounded since \(d\mid M\)
+and \(\log p\gg\log C\). For $d$ fixed, $D$ is dyadic comparable with $d$
+and \(D\mid\epsilon u+\sigma d\) with \(u\le\sqrt x\). Again there are only
+\(O_t(1)\) possibilities for $u$. This costs \(O_t(1/c)\) per $c$.
+\paragraph{When the pair is tight.}
+Include the inequality for total near equality and pass to a feasible point
+of the limiting polytope within \(O_t(1/L)\). Delete all zero requests there.
+If there are no doubles left, the single equality cases already suffice. We
+claim that otherwise at least one of the following holds.
+\begin{enumerate}
+\item Some step has \(s=\tau=\ell=1/2\).
+\item Both prime sizes \(\ell,\ell'\) of one double are at least \(0.01\).
+\end{enumerate}
+
+First suppose a surviving double has \(q=\beta\). Equality in (7) requires
+\(\tau=\beta\), all other doubles to have dyadic size \(1/2\), the sums of
+prime sizes to equal \(1-\beta\) at each marker, and each single to have \(r=\ell\).
+Positivity implies \(\beta>1/4\). If \(\beta=1/2\), the step of size $q$ fills
+the whole product bound on its prime base. At that slot no different prime
+can have positive size. Every other double has \(\tau=1/2\), and any other
+step there on that same prime with positive \(\ell\) would have smaller size
+and would contradict (4) if it is such a double or an ordinary single (which
+has \(\tau=1/2\) by (1),(2)). A special single on that prime is impossible
+as it is the only power of that prime in its $M$. Steps with zero prime size
+add nothing. Therefore \(\ell=1/2\) at the larger step, as required.
+
+If \(\beta<1/2\), no further double is possible. Any ordinary single with
+\(r=\ell>0\) has \(\tau=s=1/2\) by (1),(2) and \(\tau\le\max(\beta,s)\). At
+the side with a step of size $q$, such a single on a different prime would
+imply \(\beta+1/2\le1-\beta\), impossible. A single on the same prime would
+imply \(\beta\le1/2-\beta\) by (4), also impossible. The step alone cannot
+account for \(1-\beta\). Hence a special single must occur there, on a distinct
+prime. Its size \(\beta\ge1/3\) and \(2\beta\le1-\beta\) force \(\beta=1/3\)
+and the larger step has \(\ell=1/3\). The other side has no special charge
+since the two coefficients are coprime. Its ordinary singles sum to at most
+\(1/2\), and all are paid at their full prime sizes. Hence \(\ell'\ge1/6\).
+
+In the remaining case all surviving doubles are balanced with \(q>\beta\).
+Suppose each has a prime size below \(0.01\). Its charge is then at most \(0.01\)
+by (1), and (3) gives
+\[
+  0<r\le\min(3q+0.01-1,1-3q+0.01).
+\]
+Thus \(0.33<q<1.01/3\). There are at most three such doubles by the same-prime
+comparison of Section 4, whose argument for balanced doubles uses
+(1), (3), (4) and the prime-power alternatives and works for any
+\(\beta\). If \(\beta\ge1/3\), (7) can equal or exceed one
+only for a single double, \(\beta=1/3\) and \(\tau=1/3\), which is impossible
+since \(q>\beta\) and \(\tau\le1-2q\).
+
+Take one of the doubles. On its side with prime size below \(0.01\) there
+is no special charge because \(\beta<1/3\). A single on its prime would cost
+at most \(0.01\). A single on a different prime has size \(b\le1-\beta-q<0.67-\beta\).
+A long one therefore has \(\beta<0.17\) and costs at most \(0.335\) by (6).
+A short one costs at most \(\beta\) for \(b>2\beta\), and otherwise at most
+\(3\min(2\beta,0.67-\beta)-1\le0.34\).
+If there are two singles here on primes different from the chosen step, they
+are both short and \(\beta<0.67-2/3\), so each costs at most \(\beta\). There
+are at most two singles in total. Thus this side has single load at most \(0.35\).
+Together with \(1/2\) at the other side and at most \(0.03\) in doubles, this
+contradicts equality. This proves the claim.
+
+If the first alternative holds, it costs \(O_t(1/c)\) per $c$ as before. In
+the second, both prime sizes in the actual double exceed \(0.005\) for large
+$c$. There are only \(O(1)\) choices for each such step dividing \(C\pm1\),
+by the sum of von Mangoldt weights, and \(2u=|d\pm e|\) leaves at most two
+values of $u$ per pair. This also costs \(O_t(1/c)\). Summing over $c$ gives
+\(O_t(1+\log\log N)\) for all overflows. Adding the shallow collision cost
+proves Theorem~\ref{thm:interior}. \(\square\)
+
+\section{A sparse exceptional set for the finite interval}\label{sec:boundary}
+
+We prove Theorem~\ref{thm:del}. We adapt the disjoint
+reservation intervals of \cite{Vol}. Only even vertices outside
+$F$ are ever put into the exceptional set. Retain the constants
+$B,T$ of Section~1, and set
+\[
+  \rho=2^{-12}T^{-3},\qquad P=\sqrt N,\qquad
+  I_A=\left(\frac{A-1}{A+1}N,\frac{A-1}{A}N\right]
+  \quad(2\le A\le\rho P,\ A\text{ dyadic}).
+\]
+These intervals are disjoint by comparing $A$ and $2A$. For
+$y=Dw$ as before put $r_y=N-y$. Take $X_t(N)$ to be the union
+of the following four lists.
+\begin{enumerate}
+\item All $y\ge N/20$ with $D\ge\rho P$.
+\item All $y\in I_A$ with $D\gcd(y,A-1)\ge\rho P$ for some \(A\).
+\item All $y$ with $p^j\mid y$ and $r_y<p^j$ for some odd prime
+$p$ and $j\ge2$.
+\item All $y=Dw$ with $D\le\rho P$ and $(D-1)w\in I_D$
+at distance at most $2T(D-1)$ from either endpoint of $I_D$.
+\end{enumerate}
+This rule is independent of the set whose size we seek to bound.
+
+\paragraph{Counting.}
+List 1 has size $O_t(P)$ by divisibility by a common dyadic integer.
+For list 2, fix $A$ and a divisor $g$ of $A-1$. The vertices with
+this gcd are multiples of $g$ times the least dyadic integer at least
+$\rho P/g$, using 1 if necessary. This modulus is at least $\rho P$.
+They occupy an interval of length at most $N/A$, so there are at
+most $1+P/(\rho A)$ of them. There are at most $2\sqrt A$ choices
+of $g$. Both resulting geometric sums over the dyadic \(A\) give $O_t(P)$.
+Each power in list 3 determines at most one $y$ since only the
+last multiple can occur. There are at most
+$\sqrt N+N^{1/3}\log_2 N=O(P)$ such powers up to $N$.
+List 4 contains $O_t(1)$ vertices per $D$ by the spacing $D-1$
+of possible marker values. This proves the size estimate.
+
+\paragraph{Separation from the interior weights.}
+We may assume $S\cap X_t(N)=\varnothing$ by deleting these vertices,
+at a cost of $|S\cap X_t(N)|$ in the conclusion. Use the proof of
+Theorem~\ref{thm:interior} on $S_0=\{y\in S:y\le N/6\}$.
+Its slots are in $[1,N/4]$. At every slot $z\ge N/12$ these weights
+can consist only of the initial prime-power rates. Indeed a marker
+there would come from $x=Cu\ge N/18$, so $C<\rho P$ by list 1
+and $u/C\ge1/(18\rho^2)>2T^2e^B$. There is no positive supplement
+and no deep center in this range. In particular there are no
+refunds there. All slots used from $S\setminus S_0$ are at least
+$N/12$, so the already established error bound on smaller slots
+is unaffected.
+
+\paragraph{Reservations.}
+For each $y=Dw$ in $S\setminus S_0$ call $y$ upper if $r_y<P$
+or some odd prime power dividing $w$ exceeds $r_y$.
+Otherwise call $y$ regular. For every upper sender reserve
+\[
+ z_0(y)=y-w=(D-1)w.
+\]
+We have $D<\rho P$. In either case $r_y<w$ for large $N$, since
+$w>N/(6\rho P)>P$. Thus $z_0(y)\in I_D$. The reservation is
+an edge and its slot is $>N/3$. Distinct upper senders have
+distinct reservations by disjointness and injectivity at fixed \(D\).
+Put $L_0=\log(2N)+B$. At the reservation of an upper sender $Av$
+prohibit every prime-power step $d\ge t$ dividing $T(A-1)$.
+Separately assign $1-f(v)/L_0$ to its owner at that slot.
+
+For all senders $y=Dw$ outside $S_0$ use the rate
+$\Lambda(d)/L_0$ at all $y\pm d$ in range, for prime powers
+$d\mid w,\ d\ge t$, subject to these prohibitions. At an unreserved
+slot combined ordinary rates are at most $\log z/L(z)$ since
+$L_0\ge L(z)$, and each step has at most one user in all of $S$.
+At $z=(A-1)v$ reserved, interior rates are absent. The
+unprohibited steps have von Mangoldt sum $f(v)$, by subtracting
+the valuations of $T(A-1)$ from those of $(A-1)v$ and taking
+positive parts. Thus the reservation payment and all the rates
+fit the capacity.
+
+\paragraph{Supply.}
+If a sign at step $d$ from $y$ is prohibited at such a reservation
+then $y\in I_A$ by the endpoint separation in list 4 and
+$d\le T(A-1)$. In particular all prohibitions at $y$ come from
+one \(A\), and $d\mid T\gcd(y,A-1)$.
+
+For a regular sender both signs are in range. Set
+$g=\gcd(y,A-1)$ if there is a prohibition, and $g=1$ otherwise.
+The lost steps on each sign are prime powers at least $t$
+dividing $Tg$. Their total numerator per sign is at most
+$f(Tg)=\log(Tg)-\log\gcd(Tg,T)=\log g$.
+By lists 1 and 2, $Dg<\rho P$. Consequently
+\[
+ 2f(w)-2\log g
+ \ \ge\ 2\log(y/(Dg))-2\log T
+ \ \ge\ \log N-2\log(6\rho)-2\log T
+ \ >\ L_0 .
+\]
+The last margin is \(\log(128/36)>0\) by the definitions of
+\(\rho,B,L_0\). This covers one unit.
+
+For an upper sender with $r_y<P$, a prohibited sign is impossible
+since $y\in I_A$ would require $r_y\ge N/A>P$. Its lower sign is available
+at every step. For the other upper senders there
+is a prime $p\mid w$ with $p>r_y\ge P$, by list 3. If one sign
+at $d$ is prohibited, then $d\le T(A-1)<P$ so both signs are in range.
+They cannot both be prohibited. Indeed this would imply
+$A-1\mid 2d$, hence $A-1\mid d$, and therefore
+\[
+  y\ge2dp\ge2(A-1)p>2(A-1)N/A\ge N
+\]
+since $p>d$ and $p>r_y\ge N/A$. Thus every upper sender gets
+at least $f(w)/L_0$ in addition to its reservation payment, as
+required. This completes the proof. $\square$
+
+\section{Localization of a positive deficit}\label{sec:local}
+
+We now sharpen the error term, using the geometry of the entire
+neighborhood. For a finite set $S$ of nonfree even vertices, form a
+graph on $S$ by joining senders whose odd neighborhoods meet. In
+the untruncated problem use $\Gamma_\infty$, and in the finite
+problem use $\Gamma_N$. The term \emph{connected} in this section
+always refers to this intersection graph. A set has positive deficit
+if the number of its odd neighbors is strictly less than its size.
+
+\begin{theorem}[Localization]\label{thm:local}
+For fixed $t\ge2$ there is $Y_t$ with the following property.
+Let $S$ be independent, nonempty and connected, and consist of
+nonfree even vertices. In the finite problem assume in addition
+$S\cap X_t(N)=\varnothing$. In either problem, if $S$ has positive
+deficit then $\max S\le Y_t$.
+\end{theorem}
+
+Here and below a nonfree even vertex is one whose odd part is
+at least $t$. We give the refinements of the preceding estimates
+in detail.
+
+\subsection{Accounting with surplus}
+
+Write $Z=\max S$ and $n=\log_2 Z$. Use the construction of
+Sections~1--5 for all senders in the untruncated case. In the
+finite case use it for the low senders $y\le N/6$ only and use
+Section~6 unchanged for the others. In what follows the word
+\emph{low} includes all senders in the untruncated case.
+For every low sender past the fixed initial cutoff, raise the
+target from one to $1+1/L_y$. Specifically use
+\[
+  s_y=\left(\tfrac12+(1/2-f(w))/L_y\right)_+,\qquad
+  R_y=\min\{A_y,[L_y+1-2f(w)+A_y]_+\}.
+\]
+All error counts above persist. Here are the checks.
+\begin{itemize}
+\item A positive supplement now requires $w\le2eT^2e^B D$.
+The shallow bound for $s_x L(z)$ increases by $1/2$ and remains
+below $B$, and $1/(18\rho^2)>2eT^2e^B$ in the interface with
+Section~6. The same collision argument applies.
+\item The deep base bound excluding shallow supplements remains
+$1/2+(2+\log T)/\log x$ since $\log4+1/2<2$.
+A fixed payment is now at most $1/2+1/(2L_y)$. Transfer
+$(3+\log T)/\log x$ in place of $(2+\log T)/\log x$.
+This covers the increase for all large centers and is feasible
+since $B/2>3+\log T$. All estimates with errors $O_t(1/L)$
+and their limiting inequalities remain unchanged, including
+the additional-step bound.
+\item For each $c$ the error from excess at deep markers is
+$O_t(1/c)$ on just $O_t(1)$ candidate centers. For each $b$ the
+losses at discarded shallow supplements are $O_t(1/b)$ on
+$O_t(1)$ candidates. Thus the bound on total errors
+is $O_t(1+\log n)$, using $Z$ as the bound for the low senders.
+\end{itemize}
+
+Consequently if $S$ has positive deficit then the number of low
+senders is $O_t(n(1+\log n))$. Indeed each low sender past the
+fixed cutoff requires surplus at least $1/(\log(2Z)+B)$.
+More generally, any unused slot capacity summed over the entire
+odd neighborhood and any supply above the increased targets,
+after allowing for discarded supplements, together are at most
+$O_t(1+\log n)$. This follows by summing the weights in the two
+orders. More explicitly, let $W_y$ and $V_z$ be the sent and
+received amounts. Give an ignored low sender a credit equal to
+its target, and let the other credits $e_y$ be the lost
+supplements. With targets $a_y$ equal to the raised value for
+low senders and one otherwise, $W_y+e_y\ge a_y$. Then
+\[
+ \sum_y(a_y-1)+\sum_y(W_y+e_y-a_y)+\sum_z(1-V_z)_+
+ =
+ |\Gamma(S)|-|S|+\sum_y e_y+\sum_z(V_z-1)_+ ,
+\]
+where $\Gamma$ denotes the relevant neighborhood.
+
+\subsection{A long interval needs spare capacity}
+
+Consider low senders $y$ with $D\le(\log y)^3$. We will bound their
+number except for senders using two fixed payments. It suffices to
+consider $y$ sufficiently large. If $A_y\le0.94\log y$, then
+\[
+  (2f(w)-A_y)/L_y\ge1.04
+\]
+for all large $y$, so the supply beats the raised target by a
+fixed amount. Suppose instead $A_y>0.94\log y$. Apart from the
+fixed-payment case, one of the blocked steps is a \emph{prime}
+$d$ with $\log d\ge0.30\log y$. To see this, recall that there
+are at most two short contacts and that a repetition of a prime
+among blocked steps can only involve a long step. By Section~2,
+outside the fixed-payment case a repetition must use
+$p^{a+1}$ and $p^a$, with $h\mid p\pm1$ in the notation there.
+Here $a\ge2$ by the special rule. The other steps have mutually
+distinct bases and divide $w/p^{a+1}$. Hence
+\[
+ A_y\le\log w-(a-1)\log p\le
+ \log y-\tfrac13\log(p^{a+1})< (5/6)\log y
+\]
+as $p^{a+1}$ is long. Without repetitions there is at most one
+long step, hence at most three steps in all. One has
+$\Lambda(d)>0.30\log y$, and a proper power at that step
+would give $A_y\le\log w-\Lambda(d)$, a contradiction.
+
+We show that the center of this blocked prime step has an absolute
+positive amount of unused capacity on its pair of slots, for
+all sufficiently large $y$ (with $t$ fixed). There are no high
+sender weights on these slots in the finite case, by the separation
+of Section~6. If the assertion fails, take a sequence tending to
+infinity with unused capacity tending to zero. Pass to a fixed
+combinatorial type and a limiting feasible point as in Section~5.
+Record also the step $d$, of limiting size $s_0\ge0.30$.
+Its sender has $\tau\to0$, and any ordinary request of that
+sender here has limiting cost zero by (1). Thus after zero charges
+are deleted, $d$ is an extra, unused step in the prime-power sums.
+In particular the sum of the $\ell$'s on this side is at most
+$1-\beta-s_0$. The usual size bound for distinct bases also
+includes this step. By uniqueness of the step at the slot it
+cannot be used by a different request. It cannot itself be
+a fixed payment. The base load on this slot is at most $1/2+o(1)$.
+The other slot may have a fixed payment, in which case there
+are no doubles and this side must be saturated by singles.
+Otherwise the two sides together must have request load one.
+
+Saturation by singles on this side is impossible. A special charge
+at equality would have $\beta=1/2$ with $\ell=1/2$, contrary to
+the extra step. An ordinary equality step has
+$s=\tau=\ell=1/2$, forcing $\beta\ge1/4$ by (6), also impossible
+by the prime-size sum. In the presence of positive doubles, any
+case where (7) sufficed in Section~4 now gives strict inequality,
+since we subtract at least $s_0$ from its right side. It remains
+to check the half-share calculation of Section~4, where
+$\beta<1/3$ and all doubles are balanced with $1/4<q<1/2$.
+
+No double step on this side has the base of $d$, since a higher
+power has size at least $0.60$. A single on this base would
+have size $b\ge0.60$ and cost at most $1-3s_0\le0.10$ by (1).
+It could coexist with just one double and no other single by
+the size bound, giving a side total below $1/2$ after splitting
+the double equally. If a single shares a base with a double, its
+size exceeds $1/2$ by Section~4. Together with the extra prime
+this leaves no space for another double or single, and the same-base
+estimate gives strict inequality. For distinct bases there are at
+most two doubles. With two there is no room for singles. With one,
+at most one single fits, of size $b\le0.45-\beta$. It requires
+$b>1/3$, hence $\beta<0.12$, so it costs at most $\beta$ by (6).
+In all cases this side is strictly below $1/2$ under the half
+split, and the other side is at most $1/2$. This contradicts
+total saturation and proves the assertion.
+
+Only boundedly many such senders use any center as their witness,
+since each chosen prime contributes at least $0.29\log x$ to the
+prime logarithm sum on one of its two slots for large $x$. Distinct
+deep centers have disjoint slot pairs. By the surplus identity,
+apart from the fixed-payment senders there are just
+$O_t(1+\log n)$ low senders with $D\le(\log y)^3$.
+
+\paragraph{Span of a connected set.}
+We claim that along any sequence of connected sets with positive
+deficit and $Z\to\infty$,
+\begin{equation}\label{eq:span}
+  \log_2 \min S = n-o(n).
+\end{equation}
+Set $m=\max(1,\log_2\min S)$ and $J=1+\log(n/m)$.
+The total error bound actually is $O_t(J)$. Indeed all centers
+satisfy $C\ge\sqrt{x}$, all shallow senders with positive
+supplements have $D\gg_t\sqrt y$, and their heights lie between
+$\min S$ and $Z$. Thus in both harmonic sums over exponents
+only indices between $m/2-O_t(1)$ and $n$ are involved.
+This counts the ignored initial segment as $O_t(1)$.
+Consequently
+\[
+  \sum_{\text{low }y}\frac1{L_y}=O_t(J)
+\]
+and the bounds for unused capacity and surplus also hold with
+$O_t(J)$ on the right. In particular the number of low senders
+with $D\le(\log y)^3$ other than the fixed-payment ones is
+$O_t(J)$.
+
+For the latter exception write $y=Mv=MDr$ with $r$ odd and
+$M=2^c\pm1$ prime. All other blocked steps on this sender are
+coprime to $M$ and each other and divide $r$. Therefore
+\[
+ R_y\le [L_y+1-2f(r)+\log r]_+
+ \le [L_y+1-\log r+2\log T]_+ .
+\]
+Each of its two slots gets just $R_y/(2L_y)$ as a fixed payment.
+The rest of the load there is at most $1/2+O_t(1/L_y)$.
+These slots are disjoint between senders. Combining the resulting
+unused capacity with the preceding reciprocal sum yields
+\begin{equation}\label{eq:fixed}
+ \sum_{\text{fixed }y}\frac{1+\log r}{L_y}=O_t(J).
+\end{equation}
+Here $L_y\ge\log r$, and since $M>t$ we have
+$f(Mr)=\log M+f(r)$.
+
+The interval $[y-w,y+w]$ contains every odd neighbor of $y$,
+and its logarithmic length in base two is at most $6/D$.
+Connectivity implies that the union of these intervals contains
+$[\min S,Z]$. In the finite case the intervals of high senders
+start at or above $N/12\ge Z/12$. Therefore in either case the
+part of $[m,n-4]$ on the logarithmic scale is covered by the
+intervals of low senders.
+
+Suppose \eqref{eq:span} fails. Along a subsequence
+$n-m\ge\delta n$ for fixed $\delta>0$. Intersect $[m,n-4]$
+with the bands $[b,2b]$ for $b$ a power of two. There are
+$\gg_\delta J$ bands with intersection length $\gg_\delta b$,
+all with $b\to\infty$ after passing to a suitable subcollection.
+Indeed if $n/m\le16$, take a longest piece among at most five
+of positive length. For $n/m>16$ take the upper half of the full
+bands in their increasing order. The intervals intersecting
+each such piece come from senders with
+$\log_2 y\in[b-1,2b+1]$. Each sender meets only boundedly many
+of these enlarged bands. The three bounds just proved and
+averaging give a band with
+\begin{itemize}
+\item $O_{t,\delta}(b)$ low senders,
+\item $O_{t,\delta}(1)$ low senders with $D\le(\log y)^3$
+other than fixed-payment senders,
+\item $\sum_{\rm fixed}(1+\log r)=O_{t,\delta}(b)$,
+\end{itemize}
+where only the enlarged band is counted.
+Senders with $D>(\log y)^3$ cover length $O_{t,\delta}(b^{-2})$.
+The second group covers bounded length. Among fixed-payment
+senders, those with $D>R$ or $r>R$ cover length
+$O_{t,\delta}(b/R+b/\log R)$ for any fixed $R>2$.
+For $D,r\le R$ there are only $o_{R}(b)$ choices of $y$.
+Indeed $c\le2b+3$, and primality of $2^c-1$ requires $c$ prime,
+whereas for $2^c+1$ it requires $c$ a power of two. We use here
+only the elementary zero density of primes. Thus these last
+senders cover $o_R(b)$ length. Taking $R$ large and then $b$
+large contradicts the required length. This proves \eqref{eq:span}.
+
+\subsection{The error on a short range of heights}
+
+Assume \eqref{eq:span} along this sequence. We will show that all
+the errors sum to $o_t(1)$, contradicting the integer positive
+deficit. No initial segment is now discarded. A shallow sender
+losing a supplement has $\log_2 D=\tfrac12 n+o(n)$, so there
+are $o(n)$ possible exponents $b$ and total loss $o_t(1)$.
+A deep center where excess can occur has $n/2-o(n)\le c\le n$.
+By Section~5 only $O_t(1)$ such centers per $c$ can occur,
+with cost $O_t(1/n)$ each. It suffices to show that they too
+use only $o_t(n)$ exponents.
+
+For every such center choose the exact feasible point within
+$O_t(1/L)$ from Section~5 satisfying the relevant equality.
+Keep both steps of every remaining positive double. We use the
+same normalized letters for these exact points. A limiting
+equality of two log sizes at the chosen point means comparability
+of the corresponding quantities up to factors depending only
+on $t$ in the actual configuration.
+
+\paragraph{Critical singles.}
+A special equality at $\beta=1/2$ gives $c=n/2+o(n)$.
+For a step with $s=\tau=\ell=1/2$, we have
+$d=p\asymp_t D\asymp_t\sqrt x$, and $w=kd$ for an odd
+$k=O_t(1)$. Write $D=2^b$, so $b=n/2+o(n)$. Then
+\[
+  h=(2^c+\epsilon)/d\mid 2^b k-\sigma,
+  \qquad h\asymp_t2^{c-b},
+\]
+using $(2^c+\epsilon)u=d(Dk-\sigma)$.
+For any fixed $\eta>0$, there are only $O_{t,\eta}(1)$ possible
+$c$ with $c-b\ge\eta n$ per $b,k,\sigma,\epsilon$.
+To prove this, divide $[1,n]$ into boundedly many intervals
+of length $\lambda n$ with $\lambda>0$ small in terms of $\eta$.
+If there are $j=\lceil 3/\eta\rceil$ distinct exponents in one
+interval, the corresponding $h$'s are each $\gg_t2^{\eta n}$,
+and any two have gcd at most $1+2^{\lambda n}$ by the dyadic
+gcd bound. Their lcm is at least their product divided by all
+pairwise gcds, by valuation. With
+$\lambda\binom j2<1/2$ this exceeds $2^b k+1$ for large $n$,
+which is impossible. It follows that this range contributes
+$o_{t,\eta}(n)$ exponents. The other range has
+$c\in[n/2-o(n),n/2+\eta n+o(n)]$. Letting $\eta$ tend to zero
+gives the desired count for these cases.
+
+\paragraph{Tight pairs.}
+We record the remaining equality geometry, always in the exact
+feasible point. If no positive double remains we are already done.
+If equality involves a double with $q=\beta$, the proof in
+Section~5 gives either a critical step as above or $\beta=1/3$.
+A fixed value of $\beta$ forces $c=(1-\beta)n+o(n)$ and hence
+only $o(n)$ possible exponents.
+
+It remains to consider balanced doubles with $q>\beta$. Denote
+their number by $k$. If (7) suffices because $\beta\ge1/3$, equality
+requires $\beta=1/3$. If it suffices because $k\ge2$ and
+$\beta\ge1/6$, equality forces $k=2,\ \beta=1/6$ by $\tau\le1/3$.
+In all other cases each side in the half-share calculation of
+Section~4 must be exactly tight. If $k=3$ then all doubles cost
+$1/3$ and have $q=1/3$, giving $\beta=0$ by the product bound.
+For $k=2$ we have $\beta<1/6$ and the half-share bounds were
+strict, including the case of a shared prime.
+
+Suppose $k=1$. The shared-prime case is strict since $q>\beta$
+and $q>1/4$. The case of two singles on a side is also strict.
+Thus there is one single on each side, on a prime different
+from its double step. If one of these singles is long, with
+size $b$, the estimate for $\beta>1/6$ was strict. For
+$\beta\le1/6$ we need $r_{\rm double}=1/3$, hence $q=1/3$,
+and the long single must cost $1/3$. Thus
+$\tau_{\rm long}\ge1/3$, and (6) requires
+$\max(b,1-b+\beta)\ge2/3$. Since $1/2\le b\le2/3-\beta$,
+this forces $\beta=0$ or $\beta=1/6$.
+
+Both singles may therefore be taken short. For either, the
+case $b>2\beta$ is strict since $\beta<1/3$. Equality in the
+last display of Section~4 forces
+\[
+ b=2\beta=1-\beta-q,\quad
+ \tau_{\rm single}=\ell_{\rm single}=b,\quad
+ q=1-3\beta,\quad
+ \ell_{\rm double}=\ell'_{\rm double}=q.
+\]
+Indeed the two linear expressions in the minimum must coincide,
+$3b-1$ must be attained, and $r_{\rm double}=4q-1$.
+Hence $2/9\le\beta<1/4$ since $1/4<q\le1/3$.
+
+There are only $o_t(n)$ possible exponents in this last case.
+We show that along any such sequence $\beta\to1/4$. Otherwise
+take a subsequence with $\beta\le1/4-\eta$ for a fixed $\eta>0$.
+In the actual configurations denote the double steps by $d,e$
+and the single steps by $f,g$ on the minus and plus markers,
+respectively. The equalities above, up to $O_t(1/L)$, imply
+\[
+ C-1=hfd,\qquad C+1=h'ge,\qquad h,h'=O_t(1).
+\]
+Here $d,e\asymp_t x^q$, $f,g\asymp_t x^{2\beta}$ and
+$u\asymp_t x^\beta$. Since $q-\beta\ge4\eta$,
+$|d-e|=2u$ and $d/e\to1$. Also $g/d\to\infty$ since
+$2\beta-q\ge1/9$. The single-step dyadic parts $D_f,D_g$
+are comparable to $f,g$ respectively. By the first dyadic
+congruence for each single,
+\[
+ f=a D_f\pm u,\qquad g=a'D_g\pm u,
+ \qquad 1\le a,a'=O_t(1).
+\]
+Now $hf/(h'g)\to1$, so $haD_f/(h'a'D_g)\to1$. These ratios
+in a neighborhood of one belong to a finite set since the
+coefficients are bounded positive integers and $D_f,D_g$ dyadic.
+Thus eventually $haD_f=h'a'D_g$ and $|hf-h'g|=O_t(u)$.
+But then
+\[
+  2=|h'ge-hfd|\ge 2h'gu-O_t(du),
+\]
+which tends to infinity. This rules out the subsequence. Hence
+$c=3n/4+o(n)$ uniformly in the remaining centers, since failure
+of uniformity would give a sequence violating this conclusion.
+
+The finite list of cases gives $o_t(n)$ exponents overall. All
+errors are therefore $o_t(1)$. By the accounting identity, a
+positive integer deficit is impossible as $Z\to\infty$. This
+proves Theorem~\ref{thm:local}. $\square$
+
+\section{Consequences and the eventual shift}
+
+\begin{corollary}\label{cor:tail}
+The errors $O_t(E(N))$ in Theorems~\ref{thm:interior}
+and~\ref{thm:del} may be replaced by $O_t(1)$. For any $S$ in
+Theorem~\ref{thm:local} without the connectivity assumption,
+if all members exceed $Y_t$ they can be matched to distinct
+odd neighbors in the corresponding graph.
+\end{corollary}
+
+\begin{proof}
+Different components have disjoint neighborhoods. A positive
+deficit thus comes only from senders up to $Y_t$. For the
+finite bound with an arbitrary $S$ first discard $S\cap X_t(N)$.
+In the assertion about matching, every subset of $S$ still
+satisfies the hypotheses, so Hall's theorem applies. This extends
+to an infinite independent set above $Y_t$ in the untruncated
+graph by K\"onig's infinity lemma. The tree of matchings of its
+finite prefixes is finitely branching since each even vertex has
+only finitely many odd neighbors.
+\end{proof}
+
+Set
+\[
+  U_t(N)=\alpha(G_t(N)-X_t(N))-\lceil N/2\rceil .
+\]
+\begin{corollary}\label{cor:shift}
+For each fixed $t\ge2$ there are integers $p\ge1$ and $a\ge0$
+such that $U_t(2^pN)=U_t(N)+a$ for all sufficiently large $N$.
+Here $a/p=h_t$. In the reduced graph there is a maximum
+independent set using only boundedly many nonfree even vertices,
+all at most $Y_t$.
+\end{corollary}
+
+\begin{proof}
+In an optimal set consider the intersection graph on its
+nonfree even vertices. A component of nonpositive deficit can
+be removed and replaced by its odd neighborhood, since that
+neighborhood is disjoint from all other components' odd
+neighborhoods and avoids all neighbors of the free even vertices.
+Thus an optimum can be attained using only nonfree even vertices
+up to $Y_t$. For all sufficiently large $N$ these bounded
+vertices lie outside $X_t(N)$ and their neighborhoods are
+untruncated. Therefore
+\[
+ U_t(N)=\max_B\bigl\{|B|-|\Gamma_\infty(B)|+H_{t,B}(N)\bigr\},
+\]
+where $B$ runs over the independent subsets of the nonfree evens
+up to $Y_t$, including the empty set, and $H_{t,B}$ is the
+independence number on $F$ after omitting neighbors of $B$.
+Only vertices up to $2Y_t$ are omitted since every edge has
+endpoint ratio at most two.
+
+We include the finite-state argument of \cite{Sor}, Proposition~8,
+to explain why bounded omissions allow the same conclusion.
+In every complete band $[2^j,2^{j+1})$ far enough out, each odd
+part below $t$ occurs exactly once among the free vertices.
+All these vertices are multiples of a common power of two at
+least $t$. Thus adjacency inside the band and across the next
+one is preserved by doubling. Edges cannot skip a band.
+Use the independent choices of odd parts in a complete band
+as a fixed finite set of states, with the empty choice compatible
+with every state. For a fixed $B$ let $V_j(Q)$ be the largest
+count up through band $j$ ending in state $Q$, with the prescribed
+initial omissions. Then eventually
+\[
+ V_{j+1}(Q)=|Q|+\max_{R\text{ compatible with }Q}V_j(R).
+\]
+With $v_j=\max_Q V_j(Q)$, every $V_{j+2}(Q)$ lies between
+$v_j$ and $v_j+2t$, by inserting an empty band for the lower
+bound. Hence the normalized integer vectors $V_j-v_j$ range
+over a finite set and evolve deterministically. Equal normalized
+vectors give identical subsequent increments. This gives an
+eventual period with additive shift, also for incomplete final
+bands since the eligible final states agree after the corresponding
+doublings. All means agree with $h_t$ because $H_{t,B}(N)$ differs
+from $H_t(N)$ by a bounded amount. Taking a common multiple of
+finitely many periods yields the assertion for their maximum.
+\end{proof}
+
+The proof does not give a practical cutoff $Y_t$. In the original
+problem the bound on $|S\cap X_t(N)|$ cannot be made small just
+by independence. For example take $N=4^j$, $D=2^j$, and all
+$Dw$ with $w$ odd and $D/2<w<D$. For large $j$ this is an
+independent set in list 1 of size $\sqrt N/4$. The even
+difference of two odd parts cannot divide either odd part.
+To remove the exception in Theorem~\ref{thm:del} one would
+have to control the gain after accounting for the odd neighbors.
+
+\section*{Reproducibility and scope}
+The companion Python program tests two graph encodings on 238 small
+instances, including a total of 608,392 independent even subsets.
+It examines 10,029 possible deep centers, including 186 compatible
+pairs of short contacts and 581 pairs of the fixed-payment type.
+It checks individual arithmetic conditions in Section~6 on 274,823
+structured inputs with repetitions. Of those, 72,093 pass the four
+exclusion tests. Two separate examples check actual reservations
+prohibiting opposite choices of sign in different instances. These are finite checks. No computation is used to
+prove an asymptotic estimate. OpenAI Codex (GPT-6) was used to
+develop the arguments, write the
+manuscript and code, and conduct separate adversarial readings.
+No human peer review, formal verification of this paper or
+certification of priority is asserted.
+
+\begin{thebibliography}{9}
+
+\bibitem{Lopez} M. Lopez,
+\href{https://github.com/jmanuellb/erdos-635-lean/blob/4d13b854fa881343206737f6724e6ecfdefc695f/note/note.md}{An upper bound for Erd\H{o}s problem 635},
+online note, Conjecture~6.1.
+
+\bibitem{Counter} \href{https://github.com/wwwwwwwoooo/lopez-61-lean/releases/tag/v1.0.0}{A Lean 4 counterexample to Lopez's Conjecture 6.1},
+repository \emph{lopez-61-lean}, release v1.0.0, December 2026.
+
+\bibitem{Sor} J. Soriano,
+\href{https://github.com/juankysoriano/erdos-635-thresholds/blob/991006880866fde36660a009b8f895698c5cd8b5/paper/profile.tex}{A uniform asymptotic for the extremal function in Erd\H{o}s problem 635},
+Note II, December 2026, Proposition~8.
+
+\bibitem{Vol} E. Volokitin,
+\href{https://github.com/jeckside/erdos-635/releases/tag/v1.0.0}{The logarithmic order of the excess in Erd\H{o}s problem 635},
+December 2026, especially the weights, dyadic reservations and
+marker collisions.
+
+\end{thebibliography}
+\end{document}
