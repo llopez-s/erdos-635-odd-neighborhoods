@@ -1,0 +1,150 @@
+{
+  "prime_leaves": [
+    {
+      "N": 100,
+      "candidates": 5,
+      "edges": 1,
+      "independent_after_deleting_endpoints": 3,
+      "layers": {
+        "2": 4,
+        "4": 1
+      },
+      "max_shared_incidence": 1
+    },
+    {
+      "N": 1000,
+      "candidates": 38,
+      "edges": 6,
+      "independent_after_deleting_endpoints": 26,
+      "layers": {
+        "2": 28,
+        "4": 7,
+        "8": 1,
+        "16": 2
+      },
+      "max_shared_incidence": 2
+    },
+    {
+      "N": 10000,
+      "candidates": 290,
+      "edges": 44,
+      "independent_after_deleting_endpoints": 212,
+      "layers": {
+        "2": 199,
+        "4": 64,
+        "8": 18,
+        "16": 7,
+        "32": 2
+      },
+      "max_shared_incidence": 2
+    },
+    {
+      "N": 100000,
+      "candidates": 2263,
+      "edges": 257,
+      "independent_after_deleting_endpoints": 1803,
+      "layers": {
+        "2": 1564,
+        "4": 500,
+        "8": 147,
+        "16": 37,
+        "32": 11,
+        "64": 4
+      },
+      "max_shared_incidence": 2
+    },
+    {
+      "N": 1000000,
+      "candidates": 18572,
+      "edges": 1628,
+      "independent_after_deleting_endpoints": 15521,
+      "layers": {
+        "2": 12873,
+        "4": 4060,
+        "8": 1190,
+        "16": 327,
+        "32": 93,
+        "64": 23,
+        "128": 5,
+        "512": 1
+      },
+      "max_shared_incidence": 2
+    }
+  ],
+  "small": {
+    "examples": [
+      {
+        "N": 32,
+        "at_least_odds": 8075,
+        "count": 4,
+        "even_count_histogram": {
+          "3": 1,
+          "4": 2,
+          "5": 1
+        },
+        "maximum": 19,
+        "t": 2
+      },
+      {
+        "N": 32,
+        "at_least_odds": 25646,
+        "count": 16,
+        "even_count_histogram": {
+          "3": 3,
+          "4": 7,
+          "5": 5,
+          "6": 1
+        },
+        "maximum": 19,
+        "t": 3
+      },
+      {
+        "N": 32,
+        "at_least_odds": 224114,
+        "count": 28,
+        "even_count_histogram": {
+          "4": 6,
+          "5": 13,
+          "6": 8,
+          "7": 1
+        },
+        "maximum": 20,
+        "t": 4
+      },
+      {
+        "N": 32,
+        "at_least_odds": 4572212,
+        "count": 64,
+        "even_count_histogram": {
+          "6": 6,
+          "7": 20,
+          "8": 24,
+          "9": 12,
+          "10": 2
+        },
+        "maximum": 22,
+        "t": 6
+      },
+      {
+        "N": 32,
+        "at_least_odds": 25805548,
+        "count": 24,
+        "even_count_histogram": {
+          "8": 4,
+          "9": 10,
+          "10": 8,
+          "11": 2
+        },
+        "maximum": 24,
+        "t": 8
+      }
+    ],
+    "totals": {
+      "independent_even_subsets": 119824,
+      "instances": 150,
+      "with_exchange": 93855,
+      "with_shared_leaf": 2139,
+      "with_simultaneous_exchanges": 42534
+    }
+  }
+}

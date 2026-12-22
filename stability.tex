@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{link}{HTML}{095F6A}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+  pdftitle={Near-optimal sets in Erdos problem 635},
+  pdfauthor={Lidia L\'opez Sanz}]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=3pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathrm{1}}
+\newcommand{\mass}{\operatorname{mass}}
+\setlength{\emergencystretch}{2em}
+\title{\textcolor{ink}{Near-optimal sets in Erd\H{o}s problem 635}}
+\author{Lidia L\'opez Sanz\thanks{OpenAI Codex (GPT-6) developed and wrote
+the argument and the code. See the disclosure at the end.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each fixed $t\ge2$ an optimal set in the original finite
+difference problem can be obtained from the odd integers by
+$O_t(\log^2 N)$ edits. More generally, an independent set of size at least
+$\lceil N/2\rceil-h$ has only $O_t(\log^2 N+h\log N)$ even
+elements apart from individually reversible exchanges. The argument
+extracts a strict margin from part of Volokitin's weight construction
+and counts the remaining boundary vertices by their actual neighbors.
+This gives a quasi-polynomial search bound in $N$, with no deletion
+of vertices from the problem. We also obtain an asymptotic
+formula for the logarithm of the number of maximum sets
+and the typical number of evens in such a set.
+\end{abstract}
+
+\section{Statement}
+
+In \href{https://erdosproblemaday.com/problem/635}{Erd\H{o}s problem 635}
+join $a<b$ in $[1,N]$ if $b-a\ge t$ and $b-a$ divides $b$.
+Write $M_t(N)$ for the independence number, $\mathcal O$ for the
+odd vertices and $\Gamma(S)$ for the set of odd neighbors of an
+even set $S$, always inside $[1,N]$. Here $N\ge3$, $t\ge2$ is a
+fixed integer, and $Z=\log N$ with natural logarithms. An even
+vertex $y$ has odd neighbors $y\pm d$ in range for every odd
+$d\mid y$ with $d\ge t$, and no others.
+
+Call $y\in S$ removable if it has exactly one odd neighbor and
+that neighbor is adjacent to no other element of $S$. Let $R(S)$
+be the set of these vertices. All of them may be removed at once
+and replaced by their distinct neighbors, preserving independence
+and cardinality in any independent set with even part $S$.
+We stress that the odd neighbor has to be private only within $S$.
+
+\begin{theorem}\label{st}
+For every independent even set $S$ and $h\ge0$ such that
+$|\Gamma(S)|\le |S|+h$,
+\[
+   |S\setminus R(S)|\ll_t Z^2+hZ .
+\]
+In particular this holds for the even part of every independent
+set of size at least $\lceil N/2\rceil-h$.
+\end{theorem}
+
+\begin{corollary}
+Every maximum independent set using as few evens as possible
+has symmetric difference $O_t(Z^2)$ with $\mathcal O$. In fact,
+for some $C_t$, for all $N\ge3$,
+\[
+ M_t(N)=\lceil N/2\rceil+
+   \max_{S}\bigl(|S|-|\Gamma(S)|\bigr),
+ \qquad |S|\le C_t Z^2 ,
+\]
+where the maximum is over independent even sets of the indicated
+size or smaller, including the empty set. This gives an exact search
+in time $\exp(O_t(\log^3 N))$ for each fixed $t$.
+\end{corollary}
+
+\begin{proof}
+The odds are independent. If the even part is $S$, at most
+$|\mathcal O|-|\Gamma(S)|$ odds are available and all can be used
+together. This proves the last assertion of Theorem~\ref{st}
+from its first. A maximum with fewest evens has $R(S)=\varnothing$,
+and omits at most $|S|$ odds. Enumerate the indicated subsets and
+check independence and neighborhoods by integer arithmetic in
+polynomial time in $N$ per subset. Increasing $C_t$ absorbs any
+bounded initial interval. This is a fixed-$t$ existence bound
+for an algorithm with a constant depending on $t$. We do not
+provide a practical constant. An integer bound using
+$K_t(1+\lfloor\log_2 N\rfloor)^2$ with integral $K_t\ge C_t$
+avoids any need to round a natural logarithm in the search.
+\end{proof}
+
+\section{A margin in the weight proof}
+
+We use the proof of Volokitin \cite{V}, version 1.0.0, especially
+Sections 3--7. The order estimate for $M_t(N)$ alone would not
+give the margin we need. For reproducibility we give source line
+numbers in that version. Work with sufficiently large $N$ depending
+on $t$. Use his constants $T=\operatorname{lcm}(1,\ldots,t-1)$,
+$b_0=3\log(2T)$, $a,H$ and $P=H\sqrt N$. In particular
+$H\ge T e^{a+b_0+20}$. Write $y=Aw$ with $A$ dyadic and $w$ odd,
+$r_y=N-y$ and $f(w)=\log w-\log\gcd(w,T)$.
+
+Use the sender classification and discards of \cite{V} (lines
+167--210, 236--238 and 394--395). A large prime is a prime $p>P$
+which divides none of $C\pm1$ for dyadic $2\le C\le N$. An
+exceptional prime means a prime $>P$ excluded by that test.
+The discarded set $D$ has size $O_t(Z)$. In particular it includes
+multiples of exceptional $p$ with $r_y<p$. Partition the survivors.
+\begin{itemize}
+\item $L$ consists of all survivors with a large prime divisor $p$.
+They are paired if $r_y\ge p$ and upper otherwise.
+\item $B$ consists of the strip senders without a large prime,
+$r_y<P$, having a retained reservation.
+\item $G$ consists of all remaining survivors. These are ordinary
+senders, strip senders with omitted reservation, and type (E1)
+senders. Type (E1) has no large prime and
+$P\le r_y<p^e$ for some $p^e\mid w$, $p\le P$, $e\ge2$.
+\end{itemize}
+Every surviving upper sender, including strip and (E1), has
+$A\le\sqrt N/(2H)$. The reservation of a member of $B$ is
+$(A-1)w$. These reservations are distinct.
+
+Write $W_y$ for the total weight supplied by $y$ to its neighbors
+in that construction. By the slot capacity proposition of \cite{V}
+(lines 340--384) we have $\sum W_y\le|\Gamma(S)|$. The credits
+$e_y\ge0$ of Section 7 of \cite{V} satisfy
+$\sum e_y=O_t(Z)$ and $W_y+e_y\ge1$. We take the full credits, including all positive rate
+shortages on unlost signs, without capping them at the final
+shortfall (see lines 406--459). We can retain the following
+additional margin, for some constant $c_t>0$,
+\begin{equation}\label{more}
+   W_y+e_y\ge 1+c_t/Z\qquad (y\in G).
+\end{equation}
+We justify this use of the intermediate estimates in detail.
+
+\paragraph{Ordinary senders.}
+Use the notation of \cite{V}, lines 398--406. The number of lost
+signs at the one large enough lost base $q\ge t$ is $\ell$, with
+$q=1,\ell=0$ if absent. Restoration and reset give back $j+e$
+units of $\log q$ in the numerator, including credits. Thus
+$k_y=(\ell-j-e)\log q$. At the point where one bounds the
+eligible numerator below by $2\log w-2b_0-\ell\log q$, the
+preceding bound is $2\log w-6\log T-\ell\log q$. The difference
+is $6\log 2$. With $L_y=\log(6y)$,
+$Q_y=\max(L_y,2\log w-k_y-2b_0)$ and
+$s_y=(1/2-(\log w-k_y/2-b_0)/L_y)_+$, the very same rate,
+trimming and collision credits therefore give
+\[
+ W_y+e_y\ge
+ \frac{2\log w-k_y-2b_0+6\log2}{Q_y}+2s_y
+ \ge 1+\frac{6\log2}{2Z}.
+\]
+Indeed $Q_y\le 2Z$ for large $N$. The numerator without the
+constant already suffices with the supplement by the definition
+of the maximum in $Q_y$. No actual weight or capacity has changed.
+
+\paragraph{Omitted strip and type (E1).}
+The strip estimate of \cite{V}, lines 461--469, gives after
+credits a numerator at least $2f(w)-\log3$ over denominator $Z$.
+Since $w>P$ this exceeds $Z$ by at least
+$2\log H-2\log T-\log3$. For (E1) use lines 471--537.
+Omitted reservations give the same bound with $\log(p^e)-\log T$
+in place of $f(w)$, and $p^e>P$. For retained reservations at
+a marker with parameter $q>1$, Step 3 either sets aside $O_t(Z)$
+senders or obtains at least $Z+Z/84$ for large $N$. Move those
+set aside to $D$ for counting purposes only and allow them one
+additional credit each. Keep all original weights, prohibitions
+and reservations frozen. In Step 4 the
+remaining cases have numerator at least
+\[
+ Z+\log H-\left(\tfrac52\log T+\tfrac a2+b_0+10\right)
+ \ \ge\ Z+\tfrac12\log T+1
+\]
+by the last inequality for $H$ there. This proves \eqref{more}.
+Summing it and the original bounds at all other vertices gives
+\begin{equation}\label{G}
+ |G|\ll_t Z\bigl(|\Gamma(S)|-|S|+O_t(Z)\bigr)
+       \ll_t Z^2+hZ.
+\end{equation}
+
+\section{Counting the other vertices}
+
+From here we only count edges. Partition $L$ by its unique large
+prime $p$. In each part all slots $y-p$ and the in-range $y+p$
+are distinct. A collision would give two even multiples of $p$
+separated by $2p$, contrary to independence. There is at most
+one upper member, the last multiple of $p$ in $[1,N]$. Thus a
+part of size $k\ge2$ gives at least $2k-1\ge 3k/2$ slots divisible
+by $p$. A paired singleton gives two. For an upper singleton
+$y=Awp$ with odd $w>1$ the two lower neighbors $y-p,y-wp$
+are distinct as well. Write $L_1$ for the remaining singleton
+parts, identifying them with their unique members. Each
+$y=Ap\in L_1$ has just one odd neighbor $z=(A-1)p$.
+Put $L_2=L\setminus L_1$.
+
+Slots counted for different primes are disjoint since $P^2>N$.
+They are also disjoint from all reservations of $B$, as none
+of the latter have a large prime divisor. Thus
+\[
+ |B|+|L_1|+\tfrac32 |L_2|
+ \le|\Gamma(S)|\le |D|+|G|+|B|+|L_1|+|L_2|+h ,
+ \qquad
+ |L_2|\le 2(|D|+|G|+h).
+\]
+
+For each $y=Aw\in B$, all prime divisors of $w$ are at most
+$P$, by the exceptional-prime discard. The sum of $\log p$ over
+steps $d=p^i\mid w$, $t\le d\le P$, is at least
+$\tfrac12\log P-\log T$. Indeed if $w$ has no prime power above
+$P$ this follows from $w>P$. Otherwise use only the powers of one
+such prime $p$. The largest power $p^j\le P$ has $j\ge1$ and
+$p^{2j}\ge p^{j+1}>P$. Removing the steps below $t$ costs at
+most $\log T$. Send $\log p/Z$ at each such step to $y-d$.
+These auxiliary weights are counted separately from the previous
+construction. For fixed $z=y-d$ each $d$ determines $y$ and
+divides $z$, so their total at $z$ is at most $\log z/Z\le1$.
+They exhibit at least $|B|/5$ different slots in $(N-2P,N]$
+for large $N$.
+
+Every reservation of $B$ and every unique slot of $L_1$ is at
+most $N-N/A\le N-2P$ for its respective dyadic part $A$, since
+$A\le\sqrt N/(2H)$. Counting only these and the near slots gives
+\[
+   |B|+|L_1|+|B|/5\le|\Gamma(S)|,\qquad
+   |B|\le 5(|D|+|G|+|L_2|+h).
+\]
+Thus $|S\setminus L_1|\ll_t Z^2+hZ$.
+
+Finally consider a singleton $Ap\in L_1$ whose slot $z=(A-1)p$
+is shared with some other $v\in S$. The other user cannot
+belong to $L_1$. Each $v\in S\setminus L_1$ is a multiple of
+at most one large prime, so accounts for at most one such
+singleton with $p\mid v$. Otherwise $d=|v-z|$ divides $z$ and
+$v$ and hence divides $A-1$. The conditions $Ap\le N<(A+1)p$
+give
+\[
+  \frac{N}{A}\le N-z<\frac{2N}{A+1},
+  \qquad
+  \frac{N}{2A}\le N-v\le\frac{3N}{A},
+\]
+using $d\le A$ and $A^2\le N/2$. For fixed $v$ this allows
+only boundedly many dyadic $A$. At fixed $A$ the slot is a
+multiple of $A-1$ within distance $A-1$ of $v$, and determines
+$p$. There are at most three dyadic choices (ratio at most six)
+and two such multiples different from $v$ per choice. Thus at
+most seven singletons are shared per $v$. All others lie
+in $R(S)$. Together with \eqref{G} this proves Theorem~\ref{st}.
+$\square$
+
+\section{How many maximum sets are there?}
+
+Reversible exchanges account for the leading term in the logarithm
+of the number of maximum sets. Put
+\[
+  \kappa=\sum_{a=1}^\infty \frac{1}{2^a(2^a+1)}.
+\]
+Write $F_t(N)$ for the number of independent sets of size $M_t(N)$.
+For $h\ge0$ let $F_{t,h}^+(N)$ count all independent sets
+of size at least $\lceil N/2\rceil-h$.
+
+\begin{theorem}\label{entropy}
+For fixed $t\ge2$ and $0\le h=o(N/\log^3 N)$,
+\[
+   \log_2 F_t(N)\ \sim\ \log_2 F_{t,h}^+(N)\
+        \sim\ \kappa\,\frac{N}{\log N}.
+\]
+In either family a uniformly random set has
+$(\kappa/2+o(1))N/\log N$ even elements in probability.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal U$ be the set of even vertices with a unique odd
+neighbor. If the odd part $w$ is composite and $w\ge t^2$, its
+largest proper divisor is at least $\sqrt{w}\ge t$. This gives
+two different lower neighbors. Bounded odd parts contribute only
+$O_t(Z)$ vertices. With odd part an odd prime $p\ge t$, the criterion
+for $Ap\in\mathcal U$ is exactly
+\[
+    \frac{N}{A+1}<p\le \frac{N}{A},\qquad A=2^a,\quad a\ge1 .
+\]
+Each $p$ determines at most one $A$, since $A=\lfloor N/p\rfloor$.
+By the prime number theorem each fixed $A$ contributes
+$(1/(A(A+1))+o(1))N/\log N$ vertices. Those with $A>B$ contribute
+at most $\pi(N/B)$ for any fixed $B\ge2$. Taking limits first in
+$N$ and then in $B$ gives $|\mathcal U|\sim\kappa N/\log N$.
+
+For an upper bound encode the even part $S$ by $R(S)\subseteq\mathcal U$
+and the remaining core of at most $K=O_t(Z^2+hZ)$ evens using
+Theorem~\ref{st}. Once $S$ is known the available
+odds are fixed. At most $K+h$ of these may be skipped, since
+$|\Gamma(S)|\ge|R(S)|$ and at least
+$|\mathcal O|-h-|S|$ odds must be used. Thus the number of choices
+besides $R(S)$ is at most
+$\exp(O((K+h+1)Z))=2^{o(N/\log N)}$.
+
+For a lower bound take an optimum with minimal even part $S$ in
+cardinality. By the corollary $|S|+|\Gamma(S)|=O_t(Z^2)$.
+Fix $B$ and keep the prime candidates $Ap$ with $A\le B$.
+Their slots $(A-1)p$ are all distinct for large $N$ since each
+has a unique prime factor greater than $\sqrt N$ and $p$
+determines $A$. Remove the candidates already chosen, those with
+slots in $\Gamma(S)$ and those adjacent to $S$. This removes
+$o(N/\log N)$ candidates, since each $v\in S$ has at most
+$2\tau(v)\le4\sqrt N$ neighbors, where $\tau$ counts divisors.
+
+We can also remove the endpoints of every remaining edge at cost
+$o_B(N/\log N)$. Indeed two distinct candidates $Ap,A'q$ have
+different odd primes, hence gcd $\min(A,A')$. Their difference
+is a multiple of that gcd, and for an edge it must equal the gcd
+in absolute value. Equality is impossible at $A=A'$ by parity.
+If $A<A'$ we need $p=(A'/A)q\pm1$. For each fixed power of two
+$m=A'/A>1$ and sign there are $o(N/\log N)$ primes $q\le N$
+with $mq\pm1$ prime. To see this, fix a finite set of odd primes
+$\mathcal P$. Apart from finitely many exceptions, $q$ avoids one
+nonzero residue modulo each $\ell\in\mathcal P$ besides zero.
+By the Chinese remainder theorem and the prime number theorem
+in arithmetic progressions for the fixed modulus
+$\prod_{\ell\in\mathcal P}\ell$, the upper relative density
+among primes is at most
+$\prod_{\ell\in\mathcal P}(1-1/(\ell-1))$. This tends to zero
+by divergence of the sum of reciprocals of primes.
+
+Any subset of the surviving candidates may be inserted if its
+distinct slots are removed. All these slots were present, since
+the optimum contains every available odd. This preserves cardinality
+and independence. Taking $N$ large and then $B$ large gives the
+matching lower bound on $\log_2 F_t(N)$. Finally, the proportion
+of subsets of $\mathcal U$ with size differing from
+$|\mathcal U|/2$ by at least $\epsilon|\mathcal U|$ is at most
+$2\exp(-2\epsilon^2|\mathcal U|)$ for every fixed $\epsilon>0$
+by the binomial tail bound. The subexponential factor for encoding
+and $K=o(N/\log N)$ yield the claims in probability for both
+families.
+\end{proof}
+
+\section{Scope}
+
+There can be many reversible exchanges. For example take
+$S=\{2p:N/3<p\le N/2,\ p\text{ prime}\}$. For large $N$ the
+members are independent since their differences are divisible by
+four and the members are not. Each has only the odd neighbor
+$p$. Replacing those odds gives a set of size $|\mathcal O|$
+having $\gg N/\log N$ evens by the prime number theorem.
+The bound without removing exchanges would therefore be false
+even at $h=0$.
+
+This paper concerns the full interval and does not use any
+exceptional-set deletion theorem. It does not evaluate the
+remaining maximum in closed form or determine the leading
+coefficient of $M_t(N)-\lceil N/2\rceil$.
+The companion program checks the counting argument and the
+effect of exchanges on finite examples. Those tests are separate
+from the proof. OpenAI Codex (GPT-6) developed and wrote the
+argument and code and conducted adversarial readings in separate
+contexts. No human peer review, formal verification of this note
+or certification of priority is claimed.
+
+\begin{thebibliography}{1}
+\bibitem{V} E. Volokitin,
+\href{https://github.com/jeckside/erdos-635/releases/tag/v1.0.0}{The logarithmic order of the excess in Erd\H{o}s problem 635},
+version 1.0.0, December 2026.
+See the tagged \href{https://github.com/jeckside/erdos-635/blob/v1.0.0/paper/main.tex}{LaTeX source},
+especially \href{https://github.com/jeckside/erdos-635/blob/v1.0.0/paper/main.tex#L386-L553}{Section 7}.
+\end{thebibliography}
+\end{document}
