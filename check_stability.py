@@ -46,6 +46,9 @@ def small():
             evens = list(range(2, N+1, 2))
             ng = {x: {z for z in odds if edge(x, z, t)} for x in evens}
             leaves = {y for y in evens if len(ng[y]) == 1}
+            even_adj = {y: {x for x in evens if edge(x, y, t)} for y in evens}
+            coeffs = [tuple(comb(a, k) for k in range(a+1))
+                      for a in range(len(odds)+1)]
             poly = [0]*(N+1)
             hist = Counter()
             least = N
@@ -64,8 +67,8 @@ def small():
                 assert len(cnt) == len(undo) + len({z for y in core for z in ng[y]})
                 # All completions by odds, not only those of maximum size.
                 available = len(odds) - len(cnt)
-                for k in range(available+1):
-                    poly[len(S)+k] += comb(available, k)
+                for k, coefficient in enumerate(coeffs[available]):
+                    poly[len(S)+k] += coefficient
                 size = len(S)+available
                 if size > M:
                     M = size
@@ -82,7 +85,7 @@ def small():
                     totals['with_shared_leaf'] += 1
                 for j in range(start, len(evens)):
                     y = evens[j]
-                    if not any(edge(x, y, t) for x in S):
+                    if S.isdisjoint(even_adj[y]):
                         visit(S | {y}, j+1)
 
             visit(set(), 0)
